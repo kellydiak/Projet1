@@ -1,4 +1,5 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
+import { Ip } from './service/ip';
 
 @Component({
   selector: 'app-root',
@@ -7,5 +8,22 @@ import { Component, signal } from '@angular/core';
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('projet1');
+  title: string = 'projet title';
+  ipAddress: string = 'Inconnue IP';
+  readonly nowLocal = new Date().toLocaleString();
+
+  constructor(private http: Ip) {
+    this.getIP();
+  }
+
+
+  getIP() 
+  {
+    this.http.getIPAddress().subscribe((res:any) => {
+      this.ipAddress = res.ip;
+    });
+  }
+
+
+
 }
